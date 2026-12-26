@@ -1,0 +1,7 @@
+.restaurant-hero {
+  background-color: #7b2d26;
+}
+.restaurant-hero .title,
+.restaurant-hero .subtitle {
+  color: #fff;
+}

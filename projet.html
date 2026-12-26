@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant EL BAY</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar is-dark">
+    <div class="navbar-brand">
+      <a class="navbar-item has-text-weight-bold" href="projet.html">EL BAY</a>
+      <a class="navbar-item" href="#menu">Menu</a>
+      <a class="navbar-item" href="index.html">Mon CV</a>
+    </div>
+  </nav>
+
+  <section class="hero is-medium restaurant-hero">
+    <div class="hero-body has-text-centered">
+      <h1 class="title is-1">EL BAY</h1>
+      <p class="subtitle">Cuisine tunisienne traditionnelle</p>
+      <a class="button is-warning" href="#menu">Voir le menu</a>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <div class="container">
+      <h2 class="title has-text-centered">Notre menu</h2>
+      <div class="columns is-multiline is-centered">
+
+        <div class="column is-one-third">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3">
+                <img src="images/couscous.jpg" alt="Couscous">
+              </figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-5">Couscous</p>
+              <p class="subtitle is-6">18 DT</p>
+              <button class="button is-warning js-details" data-title="Couscous" data-text="Semoule, viande, légumes et pois chiches.">Détails</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="column is-one-third">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3">
+                <img src="images/brik.png" alt="Brik à l'œuf">
+              </figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-5">Brik à l'œuf</p>
+              <p class="subtitle is-6">4 DT</p>
+              <button class="button is-warning js-details" data-title="Brik à l'œuf" data-text="Feuille croustillante, œuf, thon et persil.">Détails</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="column is-one-third">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3">
+                <img src="images/kafteji.webp" alt="Kafteji">
+              </figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-5">Kafteji</p>
+              <p class="subtitle is-6">8 DT</p>
+              <button class="button is-warning js-details" data-title="Kafteji" data-text="Légumes frits et hachés avec des œufs.">Détails</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="column is-one-third">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3">
+                <img src="images/lablabi.jpg" alt="Lablabi">
+              </figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-5">Lablabi</p>
+              <p class="subtitle is-6">6 DT</p>
+              <button class="button is-warning js-details" data-title="Lablabi" data-text="Pois chiches, pain, cumin, harissa et œuf.">Détails</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="column is-one-third">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3">
+                <img src="images/kamounia.webp" alt="Kamounia">
+              </figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-5">Kamounia</p>
+              <p class="subtitle is-6">15 DT</p>
+              <button class="button is-warning js-details" data-title="Kamounia" data-text="Ragoût de viande au cumin et à la tomate.">Détails</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="details-modal">
+    <div class="modal-background"></div>
+    <div class="modal-content">
+      <div class="box">
+        <h3 class="title is-4" id="modal-title"></h3>
+        <p id="modal-text"></p>
+      </div>
+    </div>
+    <button class="modal-close is-large" aria-label="Fermer"></button>
+  </div>
+
+  <script>
+    const modal = document.getElementById('details-modal');
+
+    document.querySelectorAll('.js-details').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.getElementById('modal-title').textContent = button.dataset.title;
+        document.getElementById('modal-text').textContent = button.dataset.text;
+        modal.classList.add('is-active');
+      });
+    });
+
+    document.querySelectorAll('.modal-background, .modal-close').forEach((element) => {
+      element.addEventListener('click', () => modal.classList.remove('is-active'));
+    });
+  </script>
+</body>
+</html>
