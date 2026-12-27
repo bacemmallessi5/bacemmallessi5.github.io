@@ -107,32 +107,5 @@
       </div>
     </div>
   </section>
-
-  <div class="modal" id="details-modal">
-    <div class="modal-background"></div>
-    <div class="modal-content">
-      <div class="box">
-        <h3 class="title is-4" id="modal-title"></h3>
-        <p id="modal-text"></p>
-      </div>
-    </div>
-    <button class="modal-close is-large" aria-label="Fermer"></button>
-  </div>
-
-  <script>
-    const modal = document.getElementById('details-modal');
-
-    document.querySelectorAll('.js-details').forEach((button) => {
-      button.addEventListener('click', () => {
-        document.getElementById('modal-title').textContent = button.dataset.title;
-        document.getElementById('modal-text').textContent = button.dataset.text;
-        modal.classList.add('is-active');
-      });
-    });
-
-    document.querySelectorAll('.modal-background, .modal-close').forEach((element) => {
-      element.addEventListener('click', () => modal.classList.remove('is-active'));
-    });
-  </script>
 </body>
 </html>
